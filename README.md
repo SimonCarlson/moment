@@ -43,3 +43,10 @@ idf.py -p PORT monitor
 
 `flash` runs `build` implicitly. You can also combine the `flash` and `monitor` commands into one command line statement.
 ```
+
+## Hardware
+
+List of hardware I'm using:
+- Display: 7.3-inch E Ink Spectra 6 (E6)
+- ESP: ESP32-s3 N16R8
+- Timer: TPL5110
