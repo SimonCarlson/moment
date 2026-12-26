@@ -40,12 +40,15 @@ bool nats_init()
         return false;
     }
 
-    nats->on_connect = []()
-    { ESP_LOGI(TAG, "Connected to NATS"); };
-    nats->on_disconnect = []()
-    { ESP_LOGW(TAG, "Disconnected from NATS"); };
-    nats->on_error = []()
-    { ESP_LOGE(TAG, "NATS error: %s", nats->last_error_string()); };
+    nats->on_connect = [](){
+        ESP_LOGI(TAG, "Connected to NATS");
+    };
+    nats->on_disconnect = [](){
+        ESP_LOGW(TAG, "Disconnected from NATS");
+    };
+    nats->on_error = [](){
+        ESP_LOGE(TAG, "NATS error: %s", nats->last_error_string());
+    };
 
     ESP_LOGI(TAG, "Connecting to NATS server %s:%d", NATS_SERVER, NATS_PORT);
     const int retries = 3;
